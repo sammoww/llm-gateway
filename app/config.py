@@ -19,4 +19,9 @@ class Settings:
     FALLBACK_MODEL: str = "llama-3.1-8b-instant"
     DEFAULT_TIMEOUT_SECONDS: float = 8.0
 
+    # Response Caching Defaults
+    CACHE_ENABLED: bool = os.getenv("CACHE_ENABLED", "true").lower() in ("true", "1", "yes")
+    CACHE_TTL_SECONDS: int = int(os.getenv("CACHE_TTL_SECONDS", "3600"))
+    CACHE_MAX_ENTRIES: int = int(os.getenv("CACHE_MAX_ENTRIES", "1000"))
+
 settings = Settings()

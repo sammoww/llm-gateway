@@ -30,5 +30,30 @@
 - Repository pushed successfully to GitHub.
 - Phase 1 application modules authored cleanly.
 
+## 2026-09-28
+### What was done
+- Implemented exact-match response caching module in `app/core/cache.py`:
+  - `ResponseCache` class with deterministic SHA-256 key hashing (`model`, `messages`, `temperature`, `max_tokens`).
+  - Thread-safe LRU eviction and TTL expiration.
+  - Tracking metrics for entries, hits, misses, and hit ratio percentage.
+- Configured caching settings in `app/config.py` and `.env.example` (`CACHE_ENABLED`, `CACHE_TTL_SECONDS`, `CACHE_MAX_ENTRIES`).
+- Integrated response cache into `app/api/routes.py`:
+  - Cache check before router dispatch returning sub-10ms responses on hits.
+  - Attached telemetry header `X-Gateway-Cache: HIT` / `MISS` / `BYPASS`.
+  - Added endpoints `GET /v1/cache/stats` and `POST /v1/cache/clear`.
+  - Updated `/health` endpoint to reflect cache status and stats.
+- Created test suite:
+  - `tests/test_cache.py`: Unit tests for hashing determinism, hits/misses, TTL expiration, and LRU eviction.
+  - `tests/test_api_cache.py`: Integration tests for FastAPI endpoints with mock provider failover router.
+  - Verified 100% test pass rate across all unit and integration test suites.
+- Synchronized `ARCHITECTURE.md` with in-memory caching design, endpoints (`/v1/cache/stats`, `/v1/cache/clear`), current repository structure, and roadmap status.
+
+### What worked
+- Exact-match cache successfully returns cached responses without invoking upstream provider APIs.
+- Cache stats and clear endpoints operate as expected.
+- All 6 tests in `tests/` pass with zero failures.
+- Documentation and architecture specifications accurately match current codebase state.
+
+
 
 
