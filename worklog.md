@@ -54,6 +54,9 @@
 - All 6 tests in `tests/` pass with zero failures.
 - Documentation and architecture specifications accurately match current codebase state.
 
-
-
-
+## 2026-09-30
+### What was done
+- Cleaned and modernized `AGENTS.md`:
+  - Removed machine-specific hardcoded path dependency (`C:\Users\rajus\...`).
+  - Added self-contained project rules covering OpenAI compatibility, resilience, testing, and worklog maintenance.
+  - Specified portable `~/.agents/global-rules.md` as optional user-level override.
